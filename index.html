@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شاركنا رأيك في جيرة · Geera survey</title>
+<meta name="description" content="استبيان قصير (أقل من 4 دقايق) عن تأجير وتبادل الحاجات بين الجيران — Geera">
+<meta property="og:title" content="شاركنا رأيك في جيرة 💚">
+<meta property="og:description" content="4 دقايق بس، ورأيك هيشكل المنصة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+  --navy:#14283c; --green:#1f8a5b; --action:#197a50; --action-hover:#156843; --gold:#8a6a2b;
+  --bg:#f7f5ef; --surface:#fff; --ink:#14283c; --muted:#4a5563; --line:#e3e0d6; --control:#8a8f98;
+  --error:#b91c1c; --subtle:#e8f3ed;
+  --r-md:12px; --r-lg:16px; --r-xl:24px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --font:"Readex Pro",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+
+/* background decoration */
+.bgdeco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bgdeco span{position:absolute;width:14px;height:14px;background:var(--green);transform:rotate(45deg);border-radius:3px;opacity:.10}
+
+/* top bar */
+header{position:sticky;top:0;z-index:5;background:rgba(247,245,239,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:760px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:12px}
+.bar svg.logo{height:34px;width:auto;direction:ltr}
+.bar .spacer{flex:1}
+.lang{border:1.5px solid var(--control);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;cursor:pointer;min-height:36px}
+.lang:hover{border-color:var(--navy)}
+.progress{height:6px;background:var(--line)}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--action));transition:width .45s var(--ease)}
+[dir=rtl] .progress i{margin-inline-start:0}
+
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:28px 20px 140px;min-height:calc(100% - 60px)}
+.screen{animation:in .45s var(--ease)}
+.screen.out{animation:out .2s ease forwards}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes out{to{opacity:0;transform:translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--action);background:var(--subtle);padding:4px 12px;border-radius:999px;margin-bottom:14px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.25;margin:0 0 12px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(21px,4.2vw,28px);line-height:1.45;margin:0 0 6px;font-weight:600}
+.lead{font-size:17px;color:var(--muted);margin:0 0 22px}
+.hint{font-size:14px;color:var(--muted);margin:0 0 18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.counter{font-weight:600;color:var(--action);background:var(--subtle);border-radius:999px;padding:1px 10px;font-size:13px}
+.qnum{font-size:14px;color:var(--muted);font-weight:600;margin-bottom:6px}
+
+/* hero */
+.hero-card{background:var(--navy);color:#fff;border-radius:var(--r-xl);padding:34px 28px;position:relative;overflow:hidden;margin-bottom:22px}
+.hero-card h1{color:#fff}
+.hero-card .lead{color:#d7dee6}
+.hero-card .diamond{position:absolute;width:120px;height:120px;border:14px solid var(--green);transform:rotate(45deg);border-radius:18px;inset-inline-end:-40px;top:-40px;opacity:.9}
+.hero-card .diamond.two{width:60px;height:60px;border-width:8px;top:auto;bottom:-20px;inset-inline-end:60px;border-color:#2fbf80;opacity:.5}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 12px;font-size:14px}
+.ways{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 24px}
+.way{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px}
+.way b{display:block;font-size:15px;margin:6px 0 2px}
+.way span{font-size:13px;color:var(--muted)}
+.way .em{font-size:26px}
+@media (max-width:560px){.ways{gap:8px}.way{padding:12px 10px;text-align:center}.way b{font-size:14px}.way span{font-size:12px}}
+h1[tabindex],h2[tabindex]{outline:none}
+
+/* options */
+.opts{display:grid;gap:10px}
+.opts.tiles{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-md);padding:13px 14px;cursor:pointer;min-height:54px;font-size:16px;transition:border-color .15s,background .15s,transform .15s var(--ease)}
+.opt:hover{border-color:var(--control);transform:translateY(-1px)}
+.opt .key{flex:none;width:28px;height:28px;border-radius:8px;border:1.5px solid var(--control);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--muted);background:var(--bg)}
+.opt.radio .key{border-radius:50%}
+.opt .em{font-size:22px;flex:none}
+.opt .txt{flex:1}
+.opt[aria-checked=true]{border-color:var(--action);background:var(--subtle);box-shadow:0 0 0 1px var(--action) inset}
+.opt[aria-checked=true] .key{background:var(--action);border-color:var(--action);color:#fff}
+.opt[aria-disabled=true]{opacity:.45;cursor:not-allowed;transform:none}
+.tiles .opt{flex-direction:column;align-items:flex-start;gap:8px;min-height:118px;padding:14px}
+.tiles .opt .em{font-size:30px}
+.tiles .opt .key{position:absolute;inset-inline-end:10px;top:10px;width:22px;height:22px;font-size:11px}
+.tiles .opt{position:relative}
+.tiles .opt .txt{font-size:14.5px;line-height:1.45}
+.opt.none{border-style:dashed}
+.pop{animation:pop .3s var(--ease)}
+@keyframes pop{50%{transform:scale(1.03)}}
+
+/* grid (likelihood) */
+.grid-rows{display:grid;gap:12px}
+.grow{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-lg);padding:14px 16px}
+.grow.done{border-color:var(--action)}
+.grow .lbl{display:flex;gap:10px;align-items:center;font-weight:600;margin-bottom:10px;font-size:15.5px}
+.grow .lbl .em{font-size:22px}
+.faces{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.face{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:62px;transition:all .15s}
+.face .f{font-size:22px;line-height:1.2;filter:grayscale(.6)}
+.face small{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.25}
+.face:hover{border-color:var(--control)}
+.face[aria-checked=true]{border-color:var(--action);background:var(--subtle)}
+.face[aria-checked=true] .f{filter:none;transform:scale(1.15)}
+.face[aria-checked=true] small{color:var(--ink);font-weight:600}
+
+/* inputs */
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1.5px solid var(--control);border-radius:var(--r-md);padding:14px}
+textarea{min-height:140px;resize:vertical}
+textarea:focus,input:focus{outline:3px solid var(--green);outline-offset:2px;border-color:var(--green)}
+.field-err{color:var(--error);font-size:14px;margin-top:8px;display:flex;gap:6px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{border:1.5px dashed var(--control);background:transparent;border-radius:999px;padding:6px 12px;font-size:13.5px;cursor:pointer}
+.chip:hover{border-color:var(--action);color:var(--action)}
+.perk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;margin-bottom:16px;display:flex;gap:12px}
+.perk .em{font-size:28px}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* section intro */
+.sec-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:30px 26px;text-align:center}
+.sec-card .big{font-size:56px;line-height:1;margin-bottom:10px}
+.sec-steps{display:flex;justify-content:center;gap:8px;margin:18px 0 0}
+.sec-steps i{width:34px;height:6px;border-radius:999px;background:var(--line)}
+.sec-steps i.on{background:var(--green)}
+
+/* bottom nav */
+.nav{position:fixed;inset-inline:0;bottom:0;z-index:6;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+.nav .in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.btn{border:0;border-radius:var(--r-md);min-height:50px;padding:0 22px;font-size:16px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,transform .15s}
+.btn.primary{background:var(--action);color:#fff;flex:1;max-width:320px}
+.btn.primary:hover{background:var(--action-hover)}
+.btn.primary[aria-disabled=true]{background:#9bb9aa;cursor:not-allowed}
+.btn.ghost{background:transparent;border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--control)}
+.nav .meta{flex:1;font-size:13px;color:var(--muted);text-align:end}
+kbd{font-family:var(--font);font-size:12px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--bg)}
+@media (max-width:560px){.nav .meta{display:none}.btn.primary{max-width:none}}
+
+/* end */
+.end{text-align:center;padding-top:10px}
+.check{width:88px;height:88px;margin:0 auto 18px;position:relative}
+.check .d{position:absolute;inset:14px;background:var(--green);border-radius:14px;transform:rotate(45deg);animation:drop .7s var(--ease)}
+.check svg{position:absolute;inset:0;margin:auto;width:40px;height:40px}
+@keyframes drop{from{transform:translateY(-60px) rotate(45deg);opacity:0}to{transform:rotate(45deg);opacity:1}}
+.share{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:9;opacity:0;transition:opacity .2s}
+.toast.show{opacity:1}
+.err-box{background:#fdecec;border:1px solid #f3c1c1;color:var(--error);border-radius:var(--r-md);padding:14px;margin-top:16px;font-size:14.5px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:8}
+</style>
+</head>
+<body>
+<div class="bgdeco" aria-hidden="true" id="deco"></div>
+<header>
+  <div class="bar">
+    <svg class="logo" viewBox="0 0 112 43" role="img" aria-label="Geera" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22.1808 13.714C18.2446 12.661 14.077 14.231 11.8141 17.6217C9.55122 21.0125 9.69701 25.4658 12.1754 28.7011C14.6569 31.9332 18.9196 33.2273 22.7767 31.9173C26.6337 30.6074 29.2262 26.9851 29.2262 22.9092H21.6199" stroke-width="4.75393" stroke-linecap="round" stroke-linejoin="round" stroke="#14283C"/><path d="M27.9681 15.2837L29.4711 16.7846C29.7684 17.0855 29.7684 17.5662 29.4711 17.8637L27.9681 19.3679C27.6708 19.6655 27.1873 19.6655 26.8932 19.3679L25.3902 17.8637C25.0929 17.5662 25.0929 17.0855 25.3902 16.7846L26.8932 15.2837C27.1873 14.9862 27.6708 14.9862 27.9681 15.2837Z" fill="#1F8A5B"/><path d="M43.7819 35.1523C41.9065 35.1523 40.2663 34.7697 38.8613 34.0078C37.4564 33.2426 36.3684 32.1962 35.594 30.8686C34.8197 29.5377 34.4341 28.0205 34.4341 26.3234C34.4341 24.9696 34.6498 23.7336 35.0876 22.612C35.5222 21.4871 36.1299 20.5225 36.914 19.7148C37.7015 18.9071 38.6326 18.2825 39.7141 17.8346C40.7923 17.3898 41.9718 17.1675 43.2559 17.1675C44.4321 17.1675 45.5168 17.38 46.5068 17.8051C47.4968 18.2302 48.3561 18.8286 49.0847 19.6036C49.8166 20.3786 50.3786 21.2876 50.7707 22.3308C51.166 23.3771 51.349 24.5216 51.3261 25.7642L51.2967 27.2063H37.4107L36.6592 24.3287H47.474L46.9153 24.9173V24.2273C46.8728 23.6191 46.68 23.0861 46.3435 22.6283C46.0069 22.1673 45.5757 21.801 45.0529 21.5296C44.5334 21.2582 43.9551 21.1209 43.3212 21.1209C42.341 21.1209 41.5209 21.3105 40.8577 21.6931C40.1911 22.0757 39.6912 22.6185 39.3514 23.3281C39.0149 24.0377 38.845 24.914 38.845 25.9637C38.845 26.9872 39.0606 27.8864 39.4985 28.6614C39.933 29.4364 40.5603 30.0282 41.3772 30.4435C42.194 30.8588 43.1579 31.0648 44.272 31.0648C45.0333 31.0648 45.7292 30.9438 46.3598 30.7051C46.9937 30.4631 47.6798 30.0479 48.4215 29.4593L50.6073 32.5657C49.9963 33.1118 49.3102 33.5794 48.5489 33.9751C47.7876 34.3675 47.0035 34.6618 46.1964 34.8547C45.3927 35.0509 44.5889 35.1523 43.7819 35.1523ZM62.961 35.1523C61.0856 35.1523 59.4454 34.7697 58.0404 34.0078C56.6355 33.2426 55.5475 32.1962 54.7731 30.8686C53.9988 29.5377 53.6132 28.0205 53.6132 26.3234C53.6132 24.9696 53.8289 23.7336 54.2667 22.612C54.7012 21.4871 55.309 20.5225 56.0931 19.7148C56.8805 18.9071 57.8117 18.2825 58.8932 17.8346C59.9714 17.3898 61.1509 17.1675 62.435 17.1675C63.6112 17.1675 64.6959 17.38 65.6859 17.8051C66.6759 18.2302 67.5352 18.8286 68.2638 19.6036C68.9957 20.3786 69.5577 21.2876 69.9498 22.3308C70.3451 23.3771 70.5281 24.5216 70.5052 25.7642L70.4758 27.2063H56.5897L55.8383 24.3287H66.6531L66.0943 24.9173V24.2273C66.0519 23.6191 65.8591 23.0861 65.5226 22.6283C65.186 22.1673 64.7547 21.801 64.232 21.5296C63.7125 21.2582 63.1342 21.1209 62.5003 21.1209C61.5201 21.1209 60.7 21.3105 60.0368 21.6931C59.3702 22.0757 58.8671 22.6185 58.5305 23.3281C58.1907 24.0377 58.0241 24.914 58.0241 25.9637C58.0241 26.9872 58.2397 27.8864 58.6776 28.6614C59.1121 29.4364 59.7394 30.0282 60.5563 30.4435C61.3731 30.8588 62.3369 31.0648 63.4511 31.0648C64.2124 31.0648 64.9083 30.9438 65.5389 30.7051C66.1728 30.4631 66.8589 30.0479 67.6006 29.4593L69.7864 32.5657C69.1754 33.1118 68.4893 33.5794 67.728 33.9751C66.9667 34.3675 66.1826 34.6618 65.3755 34.8547C64.5718 35.0509 63.768 35.1523 62.961 35.1523ZM73.9359 34.8253V17.5239H78.4154L78.5787 23.0828L77.7946 21.9089C78.0788 21.0358 78.5068 20.2412 79.0819 19.5219C79.6602 18.8025 80.3463 18.2302 81.1403 17.8051C81.9375 17.38 82.7707 17.1675 83.643 17.1675C84.0319 17.1675 84.3978 17.1936 84.7343 17.2492C85.0741 17.3015 85.3616 17.3833 85.6034 17.4945L84.3619 22.5629C84.1233 22.4517 83.8129 22.3504 83.4307 22.249C83.0517 22.1509 82.6628 22.1019 82.2675 22.1019C81.7676 22.1019 81.2938 22.1967 80.8495 22.3831C80.4019 22.5662 80.0098 22.8311 79.67 23.1679C79.3335 23.5079 79.0721 23.9036 78.8891 24.3614C78.7061 24.8159 78.6114 25.3293 78.6114 25.8983V34.8253H73.9359ZM97.1044 34.8253V24.0017C97.1044 23.0861 96.8266 22.3831 96.2679 21.8926C95.7125 21.4021 94.9675 21.1568 94.0331 21.1568C93.1411 21.1568 92.3439 21.3334 91.6479 21.6833C90.9487 22.0299 90.2953 22.5727 89.6876 23.3117L86.845 20.5682C87.8873 19.4793 89.0602 18.639 90.3574 18.0504C91.6512 17.4618 93.0627 17.1675 94.5885 17.1675C95.9804 17.1675 97.1926 17.3833 98.2283 17.8215C99.2608 18.2564 100.061 18.9104 100.627 19.7835C101.195 20.6533 101.479 21.7552 101.479 23.0828V34.8253H97.1044ZM92.3668 35.1523C91.2787 35.1523 90.292 34.9332 89.4066 34.4983C88.5244 34.0601 87.8252 33.4584 87.3122 32.6834C86.8025 31.9085 86.5477 30.9994 86.5477 29.9498C86.5477 29.0571 86.7111 28.269 87.0378 27.5823C87.3645 26.8956 87.8481 26.3299 88.4917 25.8819C89.1354 25.4339 89.9424 25.0906 90.9128 24.8519C91.8832 24.6132 93.0071 24.4922 94.2912 24.4922H99.3915L99.0974 27.5987H94.2259C93.7064 27.5987 93.2424 27.6444 92.8372 27.7327C92.4354 27.8177 92.0988 27.9584 91.8276 28.1546C91.5532 28.3507 91.3474 28.5796 91.2036 28.8412C91.0631 29.1028 90.9945 29.4069 90.9945 29.7568C90.9945 30.1263 91.0925 30.4533 91.2853 30.7378C91.4813 31.019 91.7492 31.2381 92.0858 31.3918C92.4223 31.5422 92.8078 31.6207 93.2457 31.6207C93.8795 31.6207 94.4807 31.5128 95.059 31.2937C95.6373 31.0746 96.1536 30.7705 96.611 30.3781C97.0684 29.9825 97.4278 29.5345 97.6925 29.0342L98.5746 31.3591C98.1172 32.0981 97.5585 32.7521 96.905 33.3211C96.2516 33.8868 95.5426 34.3348 94.7813 34.6618C94.02 34.9888 93.2163 35.1523 92.3668 35.1523Z" fill="#14283C"/></svg>
+    <div class="spacer"></div>
+    <button class="lang" id="langBtn" type="button" aria-label="Switch language">English</button>
+  </div>
+  <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog"><i></i></div>
+</header>
+
+<main id="app" aria-live="polite"></main>
+
+<nav class="nav" id="nav" hidden>
+  <div class="in">
+    <button class="btn ghost" id="backBtn" type="button"></button>
+    <button class="btn primary" id="nextBtn" type="button"></button>
+    <div class="meta" id="meta"></div>
+  </div>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+<canvas id="conf" aria-hidden="true"></canvas>
+
+<script>
+/* ============================================================
+   Geera survey · v2.0 · 26 Nov 2026
+   Answers are sent to the existing Google Form (same entry IDs),
+   so all responses keep landing in the same response sheet.
+   Option "v" values MUST stay identical to the Google Form options.
+   ============================================================ */
+const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSf-aHhf4hraygY5ATzYclrpUhynSiutnMyKWLIUTAFycC3yxw/formResponse";
+
+const CATS = [
+  {v:"عِدة وأدوات صيانة (شنيور، سلم، إلخ)", e:"🛠️", en:"Tools (drill, ladder…)"},
+  {v:"كاميرات ومعدات تصوير", e:"📷", en:"Cameras & photo gear"},
+  {v:"إلكترونيات (لابتوب، بروجيكتور، بلايستيشن، سماعات)", e:"🎮", en:"Electronics (laptop, projector, PlayStation, speakers)"},
+  {v:"معدات سفر ورحلات وتخييم وشنط سفر", e:"🏕️", en:"Travel, camping & luggage"},
+  {v:"لبس ومستلزمات مناسبات وأفراح (فساتين، بدل، ديكورات)", e:"👗", en:"Occasion wear & party decor"},
+  {v:"مستلزمات أطفال وبيبيهات (عربية بيبي، سرير، ألعاب)", e:"🍼", en:"Baby & kids gear (stroller, cot, toys)"},
+  {v:"أجهزة منزلية خفيفة (مكواة بخار، أجهزة مطبخ)", e:"🍳", en:"Small home appliances"},
+  {v:"براندات وإكسسوارات قيمة (شنط، ساعات)", e:"👜", en:"Luxury brands (bags, watches)"},
+  {v:"مفيش حاجة من دول", e:"🙅", en:"None of these", none:true}
+];
+
+const SECTIONS = [
+  {e:"🏠", ar:{t:"عاداتك وتجاربك", d:"6 أسئلة سريعة عن اللي بيحصل فعلاً معاك."}, en:{t:"Your habits", d:"6 quick questions about what really happens."}},
+  {e:"🤝", ar:{t:"الثقة، الأسعار والتوصيل", d:"إيه اللي يطمنك، وتدفع كام، وتستلم إزاي."}, en:{t:"Trust, prices & delivery", d:"What makes you feel safe, what you'd pay, how you'd hand over."}},
+  {e:"💡", ar:{t:"رأيك في الفكرة", d:"قولنا بصراحة: هتستخدمها ولا لأ؟"}, en:{t:"Your take on the idea", d:"Be honest: would you use it?"}},
+  {e:"👋", ar:{t:"حاجات سريعة عنك", d:"آخر خطوة، وخلصنا!"}, en:{t:"A bit about you", d:"Last step, almost done!"}}
+];
+
+const Q = [
+ {id:"q1", s:0, entry:"290481889", type:"multi",
+  ar:"في آخر 6 شهور، لما احتجت حاجة ليوم أو كام يوم بس… عملت إيه؟", en:"In the last 6 months, when you needed something for just a day or a few days, what did you do?",
+  opts:[
+   {v:"اشتريتها وخلاص", e:"🛒", en:"Just bought it"},
+   {v:"استلفتها من حد أعرفه", e:"🙋", en:"Borrowed it from someone I know"},
+   {v:"أجرتها من محل أو من حد أونلاين (جروبات مثلاً)", e:"🏪", en:"Rented it from a shop or someone online (e.g. groups)"},
+   {v:"كنسلت الموضوع أو مشيت حالي من غيرها", e:"🤷", en:"Cancelled the plan or managed without it"},
+   {v:"محصلش إني احتجت حاجة كدة", e:"🚫", en:"Never needed something like that", none:true}]},
+ {id:"q2", s:0, entry:"1439277060", type:"multi",
+  ar:"وفي آخر 6 شهور، عملت إيه بالحاجات اللي عندك ومش بتستخدمها؟", en:"In the last 6 months, what did you do with things you own but don't use?",
+  opts:[
+   {v:"سلفتها لحد ببلاش", e:"🤝", en:"Lent them for free"},
+   {v:"أجرتها بمقابل مادي", e:"💵", en:"Rented them out for money"},
+   {v:"بعتها مستعملة", e:"🏷️", en:"Sold them second-hand"},
+   {v:"اديتها لحد محتاجها أو اتبرعت بيها", e:"💚", en:"Gave them away or donated them"},
+   {v:"راكنها في البيت لحد دلوقتي", e:"📦", en:"They're still sitting at home"},
+   {v:"معنديش حاجات زيادة مش بستخدمها", e:"🚫", en:"I don't have unused things", none:true}]},
+ {id:"q3", s:0, entry:"587037378", type:"multi", tiles:true, opts:CATS,
+  ar:"إيه من دول عندك في البيت واستخدمته مرتين أو أقل في آخر 6 شهور؟", en:"Which of these do you own but used twice or less in the last 6 months?"},
+ {id:"q4", s:0, entry:"1971245438", type:"multi", tiles:true, opts:CATS,
+  ar:"وإيه من دول احتجته ليوم أو كام يوم ومكنتش عايز تشتريه؟", en:"Which of these did you need for a day or a few days but didn't want to buy?"},
+ {id:"q5", s:0, entry:"1270388721", type:"multi", max:2,
+  ar:"لما بتحتاج حاجة ليوم أو يومين بس، إيه أكتر حاجة بتضايقك؟", en:"When you need something for a day or two, what bothers you most?",
+  opts:[
+   {v:"إن سعرها غالي أوي على إني أشتريها عشان استخدمها مرة واحدة", e:"💸", en:"Too expensive to buy for one use"},
+   {v:"صعب ألاقي حد عنده الحاجة دي ومستعد يأجرها أو يسلفها", e:"🔍", en:"Hard to find someone who has it and will rent or lend it"},
+   {v:"بقلق ومش بثق في الحاجات أو الناس الأونلاين", e:"😟", en:"I don't trust things or people online"},
+   {v:"بتعمل كركبة ومعنديش مكان أخزن حاجات مش بستخدمها", e:"🗄️", en:"Clutter — no space to store things I rarely use"},
+   {v:"مفيش حاجة بتضايقني / نادراً ما بحتاج حاجة كدة", e:"😌", en:"Nothing bothers me / I rarely need that", none:true}]},
+ {id:"q6", s:0, entry:"1299064869", type:"multi", optional:true,
+  ar:"إيه من دول بتستخدمه مرة في الشهر على الأقل؟", en:"Which of these do you use at least once a month?",
+  hintAr:"لو مفيش ولا واحد، دوس التالي عادي.", hintEn:"If none, just press Next.",
+  opts:[
+   {v:"جروبات فيسبوك أو Facebook Marketplace", e:"👥", en:"Facebook groups / Marketplace"},
+   {v:"إنستجرام أو تيك توك", e:"📸", en:"Instagram or TikTok"},
+   {v:"دوبيزل (أوليكس سابقاً)", e:"🏷️", en:"Dubizzle (formerly OLX)"},
+   {v:"أمازون / نون / جوميا", e:"📦", en:"Amazon / Noon / Jumia"},
+   {v:"إنستا باي (InstaPay) أو محافظ الموبايل (فودافون كاش وغيره)", e:"📱", en:"InstaPay or mobile wallets (Vodafone Cash…)"}]},
+
+ {id:"q7", s:1, entry:"50183939", type:"multi", max:2,
+  ar:"إيه أكتر حاجتين يقلقوك تأجر أو تسلف حاجة لحد متعرفوش؟", en:"What are the two biggest worries about renting or lending to a stranger?",
+  opts:[
+   {v:"الحاجة ترجع بايظة أو فيها كسر", e:"💔", en:"It comes back broken"},
+   {v:"الحاجة تتسرق أو مترجعش أصلاً", e:"🕳️", en:"It gets stolen or never returned"},
+   {v:"أستلم حاجة حالتها وحشة ومش زي الصور والوصف", e:"🖼️", en:"I receive something worse than the photos"},
+   {v:"يحصل نصب في الفلوس أو الدفع", e:"⚠️", en:"Payment fraud"},
+   {v:"مقلق أشارك رقمي أو بياناتي الشخصية مع حد غريب", e:"🔒", en:"Sharing my number or personal data"},
+   {v:"مبلغ التأمين يتأخر على ما يرجعلي", e:"⏳", en:"The deposit takes long to come back"},
+   {v:"مستحيل أتعامل مع حد معرفوش مهما كانت الضمانات", e:"🚫", en:"I'd never deal with a stranger, whatever the safeguards", none:true}]},
+ {id:"q8", s:1, entry:"1464720438", type:"multi", max:3,
+  ar:"إيه أهم 3 حاجات تطمنك تتعامل على منصة زي دي؟", en:"Which 3 things would make you feel safe using a platform like this?",
+  opts:[
+   {v:"توثيق البطاقة الشخصية للطرفين", e:"🪪", en:"ID verification for both sides"},
+   {v:"تقييمات وآراء حقيقية من ناس اتعاملت قبل كدة", e:"⭐", en:"Real reviews from past neighbours"},
+   {v:"تصوير حالة المنتج قبل وبعد الاستلام والتسليم", e:"📸", en:"Photos of the item at pickup and return"},
+   {v:"مبلغ تأمين بيرجعلك فوراً أول ما الحاجة ترجع سليمة", e:"↩️", en:"Deposit returned as soon as the item is back safe"},
+   {v:"المنصة تتدخل وتحل أي مشكلة لو حصل خلاف", e:"🧑‍⚖️", en:"The platform steps in to settle disputes"},
+   {v:"الفلوس تفضل محجوزة في المنصة لحد ما الاستلام يتم بأمان", e:"🔐", en:"Money held by the platform until handover is done"}]},
+ {id:"q9", s:1, entry:"634388452", type:"single",
+  ar:"حاجة سعرها جديدة 1,000 جنيه ومحتاجها يوم واحد… أقصى إيجار تدفعه في اليوم كام؟", en:"An item costs 1,000 EGP new and you need it for one day. What's the most you'd pay to rent it for that day?",
+  opts:[
+   {v:"أقل من 50 جنيه", e:"🪙", en:"Under 50 EGP"},
+   {v:"من 50 لـ 100 جنيه", e:"💵", en:"50–100 EGP"},
+   {v:"من 100 لـ 200 جنيه", e:"💰", en:"100–200 EGP"},
+   {v:"حسب نوع الحاجة وأهميتها", e:"🤔", en:"Depends on the item"},
+   {v:"مش هأجرها، هفضل إني أشتريها", e:"🛒", en:"I'd rather buy it"}]},
+ {id:"q10", s:1, entry:"1431807969", type:"single",
+  ar:"ونفس الحاجة (1,000 جنيه) عليها مبلغ تأمين بيرجعلك كامل لما ترجعها سليمة. أقصى تأمين تقبله كام؟", en:"Same 1,000 EGP item, with a deposit you get back in full when you return it safely. What's the highest deposit you'd accept?",
+  opts:[
+   {v:"مش هأجر لو فيه دفع تأمين أصلاً", e:"🚫", en:"I won't rent if there's any deposit"},
+   {v:"لحد 100 جنيه", e:"1️⃣", en:"Up to 100 EGP"},
+   {v:"لحد 250 جنيه", e:"2️⃣", en:"Up to 250 EGP"},
+   {v:"لحد 500 جنيه", e:"5️⃣", en:"Up to 500 EGP"},
+   {v:"حسب الحاجة وقيمتها", e:"🤔", en:"Depends on the item and its value"}]},
+ {id:"q11", s:1, entry:"1087402867", type:"single",
+  ar:"لو هتأجر حاجة، تحب تدفع إزاي؟", en:"How would you prefer to pay for a rental?",
+  opts:[
+   {v:"كاش وقت الاستلام", e:"💵", en:"Cash at pickup"},
+   {v:"إنستا باي (InstaPay) أو محفظة موبايل (فودافون كاش وغيره)", e:"📱", en:"InstaPay or mobile wallet"},
+   {v:"فيزا / كارت بنكي", e:"💳", en:"Visa / bank card"},
+   {v:"أي طريقة مش هتفرق معايا", e:"👌", en:"Any method is fine"}]},
+ {id:"q12", s:1, entry:"2136450841", type:"single",
+  ar:"تحب تستلم وترجّع الحاجة إزاي؟", en:"How would you like to pick up and return items?",
+  opts:[
+   {v:"أقابل صاحب الحاجة في مكان عام نتفق عليه أو أستلمها منه", e:"📍", en:"Meet the owner somewhere public or at their place"},
+   {v:"من نقطة استلام قريبة مني (فرع أو مكان معتمد)", e:"🏬", en:"From a nearby pickup point"},
+   {v:"مندوب شحن يجيبهالي لحد البيت وياخدها (وأدفع مصاريف الشحن)", e:"🛵", en:"Courier to my door (I pay delivery)"},
+   {v:"مش فارقة، على حسب المسافة والتكلفة", e:"🤷", en:"Depends on distance and cost"}]},
+
+ {id:"q13", s:2, type:"grid",
+  ar:"لو الخدمات دي بقت متاحة على جيرة، تستخدم كل واحدة قد إيه؟", en:"If these were available on Geera, how likely are you to use each one?",
+  cols:[{v:"مستحيل",e:"😣",en:"Never"},{v:"غالباً لأ",e:"🙁",en:"Probably not"},{v:"مش متأكد",e:"😐",en:"Not sure"},{v:"غالباً آه",e:"🙂",en:"Probably"},{v:"أكيد هستخدمها",e:"🤩",en:"Definitely"}],
+  rows:[
+   {entry:"1005142366", e:"🔑", ar:"أأجر حاجات عادية محتاجها لكام يوم من جيراني", en:"Rent everyday things I need for a few days"},
+   {entry:"1650825979", e:"💸", ar:"أعرض حاجاتي المركونة للإيجار وأكسب منها", en:"List my unused things for rent and earn"},
+   {entry:"1996057700", e:"🎁", ar:"أدي حاجات مش محتاجها لحد محتاجها ببلاش", en:"Give away things I don't need, for free"},
+   {entry:"399589242",  e:"🙌", ar:"آخد حاجات ببلاش من ناس مستغنية عنها", en:"Get things for free from people who don't need them"},
+   {entry:"1483081916", e:"✨", ar:"أأجر براندات وحاجات غالية لمناسبة (ساعات، شنط، فساتين)", en:"Rent luxury items for an occasion (watches, bags, dresses)"}]},
+ {id:"q14", s:2, entry:"650466260", type:"multi", max:2,
+  ar:"إيه أكتر سببين يخلوا منصة زي دي مفيدة ليك؟", en:"What are the top two reasons a platform like this would be useful to you?",
+  opts:[
+   {v:"هوفر فلوس بدل ما أشتري حاجة هستخدمها مرة ولا اتنين", e:"💰", en:"Save money instead of buying for one or two uses"},
+   {v:"أجرب الحاجة قبل ما أقرر أشتريها، أو أستخدم حاجة غالية مقدرش أشتريها", e:"🧪", en:"Try before buying, or use something I can't afford"},
+   {v:"أعمل دخل إضافي من الحاجات المركونة عندي", e:"📈", en:"Extra income from my unused things"},
+   {v:"أفضي مكان في البيت وأتخلص من الكركبة", e:"🧹", en:"Free up space at home"},
+   {v:"أساعد غيري بالحاجات اللي مش محتاجها", e:"💚", en:"Help others with things I don't need"},
+   {v:"مش شايف إني هستخدمها", e:"🚫", en:"I don't see myself using it", none:true}]},
+ {id:"q15", s:2, entry:"422689844", type:"multi", tiles:true, opts:CATS,
+  ar:"لو فيه قواعد واضحة بتحمي حقك، إيه من دول تقبل تأجّره لحد متعرفوش؟", en:"With clear rules protecting you, which of these would you rent out to someone you don't know?"},
+
+ {id:"q16", s:3, entry:"324480646", type:"single",
+  ar:"سنك كام؟", en:"How old are you?",
+  opts:[{v:"أقل من 18",e:"🧒",en:"Under 18"},{v:"18 - 24",e:"🎓",en:"18–24"},{v:"25 - 34",e:"💼",en:"25–34"},{v:"35 - 44",e:"🏡",en:"35–44"},{v:"45 أو أكتر",e:"🌿",en:"45+"}]},
+ {id:"q17", s:3, entry:"2054423811", type:"single",
+  ar:"ساكن في محافظة إيه؟", en:"Which governorate do you live in?",
+  opts:[{v:"الإسكندرية",e:"🌊",en:"Alexandria"},{v:"القاهرة",e:"🏙️",en:"Cairo"},{v:"الجيزة",e:"🔺",en:"Giza"},{v:"محافظة تانية",e:"📍",en:"Another governorate"}]},
+ {id:"q18", s:3, entry:"1488284472", type:"single",
+  ar:"بتشتغل إيه حالياً؟", en:"What do you do currently?",
+  opts:[{v:"طالب",e:"📚",en:"Student"},{v:"موظف",e:"🏢",en:"Employee"},{v:"عمل حر (Freelancer)",e:"💻",en:"Freelancer"},{v:"صاحب بيزنس",e:"🚀",en:"Business owner"},{v:"غير متفرغ للعمل حالياً / أخرى",e:"✋",en:"Not working at the moment / other"}]},
+ {id:"q19", s:3, entry:"552158619", type:"text", optional:true,
+  ar:"حابب تحكيلنا موقف احتجت فيه حاجة ومعرفتش تجيبها؟ أو أي قلق من الفكرة؟", en:"Any story of needing something you couldn't get? Or any concern about the idea?",
+  hintAr:"اختياري — بس القصص دي بتفرق معانا جداً.", hintEn:"Optional — but these stories help us a lot.",
+  starters:[{ar:"مرة احتجت…",en:"Once I needed…"},{ar:"أكتر حاجة قلقاني…",en:"What worries me most is…"},{ar:"هيبقى حلو لو…",en:"It would be great if…"}]},
+ {id:"q20", s:3, entry:"1189625542", type:"contact", optional:true,
+  ar:"تحب تكون من أول الجيران اللي يجربوا جيرة؟ 🎉", en:"Want to be among the first neighbours to try Geera? 🎉"}
+];
+
+const T = {
+ ar:{lang:"English", start:"يلا نبدأ", next:"التالي", back:"رجوع", submit:"ابعت إجاباتي", sending:"بنبعت…",
+  heroEye:"استبيان جيرة", heroT:"شاركنا رأيك في جيرة 💚", heroD:"إحنا 5 طلبة بنبني منصة تخليك تأجّر الحاجة اللي محتاجها من جيرانك بدل ما تشتريها، وتكسب من حاجاتك المركونة، أو تديها لحد محتاجها.",
+  p1:"⏱️ أقل من 4 دقايق", p2:"🙈 من غير اسم", p3:"✅ مفيش إجابة صح وغلط",
+  w1:"أجّر", w1d:"حاجات يومية لكام يوم", w2:"شارك", w2d:"اكسب من المركون عندك", w3:"اتبرع", w3d:"ادي اللي مش محتاجه",
+  pick:"اختار كل اللي ينطبق", pickOne:"اختار إجابة واحدة", pickMax:n=>`اختار ${n===2?"حاجتين":n} بالكتير`, sel:(a,b)=>b?`${a} من ${b}`:`${a} مختار`,
+  rate:"قيّم كل سطر", secOf:(a,b)=>`الجزء ${a} من ${b}`, qOf:(a,b)=>`سؤال ${a} من ${b}`,
+  needAns:"اختار إجابة الأول 👆", needRows:"قيّم كل الخدمات الأول 👆", maxReached:n=>`كده ${n}، شيل واحدة لو عايز تغير`,
+  kbd:"اضغط <kbd>Enter</kbd> للتالي",
+  perkT:"هتاخد أولوية في التجربة ومميزات للمستخدمين الأوائل", perkD:"هنتواصل معاك مرة واحدة بس لما المنصة تجهز. مفيش رسايل مزعجة، ومش هنشارك بياناتك مع حد.",
+  contactPh:"رقم واتساب (01xxxxxxxxx) أو إيميل", contactErr:"اكتب رقم مصري من 11 رقم يبدأ بـ 01، أو إيميل صحيح.",
+  minorNote:"شكراً! بما إن سنك أقل من 18، مش هنطلب منك أي بيانات تواصل.",
+  textPh:"اكتب هنا براحتك…",
+  endT:"شكراً جداً ليك! 💚", endD:"رأيك هيفرق معانا فعلاً في بناء جيرة. لو تعرف حد عنده حاجات مركونة بتلم تراب، ابعتله الاستبيان 😉",
+  shareWa:"ابعته على واتساب", copy:"انسخ اللينك", copied:"اتنسخ ✔", shareMsg:"ساعدني في استبيان قصير (4 دقايق) عن جيرة — منصة لتأجير وتبادل الحاجات بين الجيران:",
+  sendErr:"معرفناش نبعت إجاباتك. اتأكد من النت وجرب تاني.", retry:"جرب تاني", resume:"كمّل من مكانك", restart:"ابدأ من الأول", resumeT:"أهلاً تاني! 👋", resumeD:"لقينا إجابات محفوظة من قبل. تحب تكمل؟"},
+ en:{lang:"العربية", start:"Let's start", next:"Next", back:"Back", submit:"Send my answers", sending:"Sending…",
+  heroEye:"Geera survey", heroT:"Tell us what you think about Geera 💚", heroD:"We're 5 students building a platform where you can rent what you need from neighbours instead of buying it, earn from things you don't use, or give them to someone who needs them.",
+  p1:"⏱️ Under 4 minutes", p2:"🙈 Anonymous", p3:"✅ No right or wrong answers",
+  w1:"Rent", w1d:"Everyday things for a few days", w2:"Share", w2d:"Earn from unused items", w3:"Give", w3d:"Pass on what you don't need",
+  pick:"Choose all that apply", pickOne:"Choose one", pickMax:n=>`Choose up to ${n}`, sel:(a,b)=>b?`${a} of ${b}`:`${a} selected`,
+  rate:"Rate each row", secOf:(a,b)=>`Part ${a} of ${b}`, qOf:(a,b)=>`Question ${a} of ${b}`,
+  needAns:"Choose an answer first 👆", needRows:"Rate every service first 👆", maxReached:n=>`That's ${n}. Remove one to change`,
+  kbd:"Press <kbd>Enter</kbd> for next",
+  perkT:"Get early access and perks for first users", perkD:"We'll contact you once, only when the platform is ready. No spam, and we never share your details.",
+  contactPh:"WhatsApp number (01xxxxxxxxx) or email", contactErr:"Enter an 11-digit Egyptian number starting with 01, or a valid email.",
+  minorNote:"Thanks! As you're under 18, we won't ask for any contact details.",
+  textPh:"Write freely…",
+  endT:"Thank you so much! 💚", endD:"Your answers really help us build Geera. Know someone with things gathering dust? Send them the survey 😉",
+  shareWa:"Share on WhatsApp", copy:"Copy link", copied:"Copied ✔", shareMsg:"Help me with a 4-minute survey about Geera — renting and sharing things between neighbours:",
+  sendErr:"We couldn't send your answers. Check your connection and try again.", retry:"Try again", resume:"Continue", restart:"Start over", resumeT:"Welcome back! 👋", resumeD:"We found saved answers. Continue where you left off?"}
+};
+
+/* ---------- state ---------- */
+const KEY="geera-survey-v2";
+let lang="ar", step=-1, ans={}, busy=false;
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},del(){try{localStorage.removeItem(KEY)}catch(e){}}};
+const save=()=>store.set({step,ans,lang});
+
+/* flow: section intros + questions */
+function flow(){
+  const f=[]; let last=-1;
+  Q.forEach(q=>{
+    if(q.id==="q20" && ans.q16==="أقل من 18") return; // no contact details from minors
+    if(q.s!==last){f.push({sec:q.s}); last=q.s}
+    f.push({q});
+  });
+  return f;
+}
+const qList=()=>flow().filter(x=>x.q).map(x=>x.q);
+
+const $=s=>document.querySelector(s);
+const app=$("#app"), nav=$("#nav"), nextBtn=$("#nextBtn"), backBtn=$("#backBtn");
+const t=k=>T[lang][k];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lbl=(o)=>lang==="ar"?(o.ar||o.v):o.en;
+
+function toast(msg){const el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),1800)}
+
+function setProgress(){
+  const f=flow(); const p = step<0?0: step>=f.length?100: Math.round((step/f.length)*100);
+  $("#prog i").style.width=p+"%"; $("#prog").setAttribute("aria-valuenow",p);
+}
+
+function applyLang(){
+  document.documentElement.lang=lang; document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  $("#langBtn").textContent=t("lang");
+}
+
+function render(){
+  applyLang(); setProgress();
+  const f=flow();
+  if(step<0) return renderWelcome();
+  if(step>=f.length) return renderEnd();
+  const node=f[step];
+  nav.hidden=false;
+  backBtn.textContent=(lang==="ar"?"→ ":"← ")+t("back");
+  if(node.sec!==undefined) return renderSection(node.sec);
+  renderQuestion(node.q);
+}
+
+function swap(html){
+  app.innerHTML=`<div class="screen">${html}</div>`;
+  window.scrollTo({top:0,behavior:"smooth"});
+  const h=app.querySelector("h1,h2"); if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}
+}
+
+function renderWelcome(){
+  nav.hidden=true;
+  const saved=store.get();
+  const resumeBlock = saved && saved.step>0 && saved.step<flow().length ? `
+    <div class="sec-card" style="margin-bottom:18px;text-align:start">
+      <h2>${t("resumeT")}</h2><p class="lead" style="margin-bottom:14px">${t("resumeD")}</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" id="resumeBtn">${t("resume")}</button><button class="btn ghost" id="restartBtn">${t("restart")}</button></div>
+    </div>`:"";
+  swap(`${resumeBlock}
+   <div class="hero-card"><div class="diamond"></div><div class="diamond two"></div>
+     <span class="eyebrow" style="background:rgba(31,138,91,.25);color:#bff0d6">${t("heroEye")}</span>
+     <h1>${t("heroT")}</h1><p class="lead">${t("heroD")}</p>
+     <div class="pills"><span class="pill">${t("p1")}</span><span class="pill">${t("p2")}</span><span class="pill">${t("p3")}</span></div>
+   </div>
+   <div class="ways">
+     <div class="way"><span class="em">🔑</span><b>${t("w1")}</b><span>${t("w1d")}</span></div>
+     <div class="way"><span class="em">💸</span><b>${t("w2")}</b><span>${t("w2d")}</span></div>
+     <div class="way"><span class="em">🎁</span><b>${t("w3")}</b><span>${t("w3d")}</span></div>
+   </div>
+   <button class="btn primary" id="startBtn" style="max-width:none;width:100%">${t("start")} ${lang==="ar"?"←":"→"}</button>`);
+  $("#startBtn").onclick=()=>{ ans={}; step=0; save(); go(); };
+  if(resumeBlock){
+    $("#resumeBtn").onclick=()=>{ans=saved.ans||{}; step=saved.step; go()};
+    $("#restartBtn").onclick=()=>{store.del(); ans={}; step=0; go()};
+  }
+}
+
+function renderSection(i){
+  const S=SECTIONS[i][lang];
+  swap(`<div class="sec-card"><div class="big">${SECTIONS[i].e}</div>
+    <span class="eyebrow">${t("secOf")(i+1,SECTIONS.length)}</span>
+    <h1 style="font-size:clamp(26px,5vw,36px)">${S.t}</h1><p class="lead" style="margin:0">${S.d}</p>
+    <div class="sec-steps">${SECTIONS.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div></div>`);
+  nextBtn.textContent=t("next"); nextBtn.setAttribute("aria-disabled","false");
+  $("#meta").innerHTML=t("kbd");
+}
+
+function qHeader(q){
+  const ql=qList(); const n=ql.indexOf(q)+1;
+  return `<div class="qnum">${t("qOf")(n,ql.length)}</div><h2 id="qt">${esc(lang==="ar"?q.ar:q.en)}</h2>`;
+}
+
+function renderQuestion(q){
+  let body="";
+  if(q.type==="multi"||q.type==="single"){
+    const multi=q.type==="multi";
+    const hintTxt = (q.hintAr? (lang==="ar"?q.hintAr:q.hintEn)+" · ":"") + (multi?(q.max?t("pickMax")(q.max):t("pick")):t("pickOne"));
+    body=`<p class="hint">${esc(hintTxt)} ${multi?`<span class="counter" id="cnt"></span>`:""}</p>
+     <div class="opts ${q.tiles?"tiles":""}" role="${multi?"group":"radiogroup"}" aria-labelledby="qt">
+     ${q.opts.map((o,i)=>`<button type="button" class="opt ${multi?"":"radio"} ${o.none?"none":""}" role="${multi?"checkbox":"radio"}" data-i="${i}" aria-checked="false">
+        <span class="key">${i<9?i+1:""}</span><span class="em" aria-hidden="true">${o.e||""}</span><span class="txt">${esc(lbl(o))}</span></button>`).join("")}
+     </div>`;
+  } else if(q.type==="grid"){
+    body=`<p class="hint">${t("rate")} <span class="counter" id="cnt"></span></p><div class="grid-rows">
+     ${q.rows.map((r,ri)=>`<div class="grow" data-r="${ri}"><div class="lbl" id="r${ri}"><span class="em" aria-hidden="true">${r.e}</span>${esc(lang==="ar"?r.ar:r.en)}</div>
+       <div class="faces" role="radiogroup" aria-labelledby="r${ri}">${q.cols.map((c,ci)=>`<button type="button" class="face" role="radio" aria-checked="false" data-r="${ri}" data-c="${ci}"><span class="f" aria-hidden="true">${c.e}</span><small>${esc(lang==="ar"?c.v:c.en)}</small></button>`).join("")}</div></div>`).join("")}
+     </div>`;
+  } else if(q.type==="text"){
+    body=`<p class="hint">${esc(lang==="ar"?q.hintAr:q.hintEn)}</p>
+      <div class="chips">${q.starters.map(s=>`<button type="button" class="chip">${esc(lang==="ar"?s.ar:s.en)}</button>`).join("")}</div>
+      <label class="sr" for="ta">${esc(lang==="ar"?q.ar:q.en)}</label>
+      <textarea id="ta" maxlength="1500" placeholder="${t("textPh")}">${esc(ans[q.id]||"")}</textarea>`;
+  } else if(q.type==="contact"){
+    body=`<div class="perk"><span class="em" aria-hidden="true">🚀</span><div><b>${t("perkT")}</b><div class="note" style="margin:4px 0 0">${t("perkD")}</div></div></div>
+      <label class="hint" for="ct" style="margin-bottom:8px">${t("contactPh")} · ${lang==="ar"?"اختياري":"optional"}</label>
+      <input type="text" id="ct" inputmode="email" autocomplete="email" dir="ltr" value="${esc(ans[q.id]||"")}" placeholder="01xxxxxxxxx / name@mail.com" aria-describedby="ctErr">
+      <div id="ctErr" class="field-err" hidden></div>`;
+  }
+  const minor = (q.id==="q19" && ans.q16==="أقل من 18") ? `<p class="note">${t("minorNote")}</p>`:"";
+  swap(qHeader(q)+body+minor);
+  wire(q);
+  const isLast = step===flow().length-1;
+  nextBtn.textContent = isLast? t("submit") : t("next");
+  $("#meta").innerHTML=t("kbd");
+  updateNext(q);
+}
+
+function wire(q){
+  if(q.type==="multi"||q.type==="single"){
+    const btns=[...app.querySelectorAll(".opt")];
+    const cur=()=>Array.isArray(ans[q.id])?ans[q.id]:(ans[q.id]?[ans[q.id]]:[]);
+    const paint=()=>{
+      const sel=cur();
+      btns.forEach((b,i)=>{
+        const on=sel.includes(q.opts[i].v); b.setAttribute("aria-checked",on);
+        const full = q.max && sel.length>=q.max && !on && !q.opts[i].none;
+        b.setAttribute("aria-disabled", full?"true":"false");
+      });
+      const c=$("#cnt"); if(c) c.textContent = sel.length? t("sel")(sel.length,q.max||0):"";
+      c && (c.style.display=sel.length?"":"none");
+      updateNext(q);
+    };
+    btns.forEach((b,i)=>b.onclick=()=>{
+      const o=q.opts[i];
+      if(q.type==="single"){ ans[q.id]=o.v; paint(); b.classList.add("pop"); save(); setTimeout(()=>{ if(flow()[step]&&flow()[step].q===q) next(); },380); return; }
+      let sel=cur().slice();
+      if(sel.includes(o.v)) sel=sel.filter(x=>x!==o.v);
+      else{
+        if(o.none) sel=[o.v];                                   // "none" is exclusive
+        else{
+          sel=sel.filter(x=>!q.opts.find(p=>p.v===x&&p.none));
+          if(q.max && sel.length>=q.max){ toast(t("maxReached")(q.max)); return; }
+          sel.push(o.v);
+        }
+        b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+      }
+      ans[q.id]=sel; paint(); save();
+    });
+    paint();
+  } else if(q.type==="grid"){
+    const g=ans.q13||{}; ans.q13=g;
+    const paint=()=>{
+      app.querySelectorAll(".face").forEach(f=>f.setAttribute("aria-checked", g[f.dataset.r]==f.dataset.c ? "true":"false"));
+      app.querySelectorAll(".grow").forEach(r=>r.classList.toggle("done", g[r.dataset.r]!==undefined));
+      const n=Object.keys(g).length; $("#cnt").textContent=`${n} / ${q.rows.length}`;
+      updateNext(q);
+    };
+    app.querySelectorAll(".face").forEach(f=>f.onclick=()=>{
+      const r=+f.dataset.r; const first = g[r]===undefined; g[r]=+f.dataset.c; paint(); save();
+      if(first){ const nx=app.querySelector(`.grow[data-r="${r+1}"]`); if(nx && nx.getBoundingClientRect().top>window.innerHeight-200) nx.scrollIntoView({behavior:"smooth",block:"center"}); }
+    });
+    paint();
+  } else if(q.type==="text"){
+    const ta=$("#ta"); ta.oninput=()=>{ans[q.id]=ta.value; save()};
+    app.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{ ta.value=(ta.value?ta.value.trim()+"\n":"")+c.textContent+" "; ta.focus(); ans[q.id]=ta.value; save(); });
+  } else if(q.type==="contact"){
+    const ct=$("#ct"); ct.oninput=()=>{ans[q.id]=ct.value.trim(); $("#ctErr").hidden=true; save()};
+  }
+}
+
+function valid(q){
+  if(q.optional) return true;
+  if(q.type==="grid") return Object.keys(ans.q13||{}).length===q.rows.length;
+  const a=ans[q.id]; return Array.isArray(a)?a.length>0:!!a;
+}
+function updateNext(q){ nextBtn.setAttribute("aria-disabled", valid(q)?"false":"true"); }
+
+function contactOk(v){
+  if(!v) return true;
+  const digits=v.replace(/[\s\-+]/g,"").replace(/^0020|^20/,"0");
+  if(/^01[0125]\d{8}$/.test(digits)) return true;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+}
+
+function go(){ const s=app.querySelector(".screen"); if(s){s.classList.add("out"); setTimeout(render,160)} else render(); }
+
+function next(){
+  if(busy) return;
+  const f=flow(); const node=f[step];
+  if(node && node.q){
+    const q=node.q;
+    if(!valid(q)){ toast(q.type==="grid"?t("needRows"):t("needAns")); return; }
+    if(q.type==="contact" && !contactOk(ans.q20||"")){ const e=$("#ctErr"); e.textContent="⚠ "+t("contactErr"); e.hidden=false; $("#ct").focus(); return; }
+    if(step===f.length-1) return submit();
+  }
+  step++; save(); go();
+}
+function back(){ if(step<=0){ step=-1; } else step--; save(); go(); }
+
+nextBtn.onclick=next; backBtn.onclick=back;
+$("#langBtn").onclick=()=>{ lang=lang==="ar"?"en":"ar"; save(); render(); };
+document.addEventListener("keydown",e=>{
+  if(step<0||step>=flow().length) return;
+  if(e.target.tagName==="TEXTAREA") return;
+  if(e.key==="Enter"){ e.preventDefault(); next(); return; }
+  if(/^[1-9]$/.test(e.key) && e.target.tagName!=="INPUT"){
+    const b=app.querySelectorAll(".opt")[+e.key-1]; if(b) b.click();
+  }
+});
+
+/* ---------- submit to the existing Google Form ---------- */
+async function submit(){
+  busy=true; nextBtn.textContent=t("sending"); nextBtn.setAttribute("aria-disabled","true");
+  const p=new URLSearchParams();
+  Q.forEach(q=>{
+    if(q.type==="grid"){ const g=ans.q13||{}; q.rows.forEach((r,i)=>{ if(g[i]!==undefined) p.append("entry."+r.entry, q.cols[g[i]].v); }); return; }
+    const a=ans[q.id]; if(a===undefined||a==="") return;
+    if(q.id==="q20" && ans.q16==="أقل من 18") return;
+    (Array.isArray(a)?a:[a]).forEach(v=>p.append("entry."+q.entry, v));
+  });
+  p.append("fvv","1"); p.append("pageHistory","0,1,2");
+  let ok=false;
+  try{
+    await fetch(FORM_ACTION,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:p.toString()});
+    ok=true;
+  }catch(e){
+    ok=false; // blocked (e.g. sandboxed preview) or offline: never fake success
+  }
+  busy=false;
+  if(ok){ store.del(); step=flow().length; render(); confetti(); }
+  else{
+    nextBtn.textContent=t("retry"); nextBtn.setAttribute("aria-disabled","false");
+    if(!app.querySelector(".err-box")) app.querySelector(".screen").insertAdjacentHTML("beforeend",`<div class="err-box" role="alert">${t("sendErr")}</div>`);
+  }
+}
+/* ---------- end screen ---------- */
+function renderEnd(){
+  nav.hidden=true; setProgress();
+  const url=location.href.split("#")[0];
+  swap(`<div class="end"><div class="check"><div class="d"></div><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1>${t("endT")}</h1><p class="lead">${t("endD")}</p>
+    <div class="share">
+      <a class="btn primary" style="max-width:none;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t("shareMsg")+" "+url)}">💬 ${t("shareWa")}</a>
+      <button class="btn ghost" id="copyBtn">🔗 ${t("copy")}</button>
+    </div></div>`);
+  $("#copyBtn").onclick=async()=>{ try{ await navigator.clipboard.writeText(url); toast(t("copied")) }catch(e){ toast(url) } };
+}
+
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c=$("#conf"), x=c.getContext("2d"); c.width=innerWidth; c.height=innerHeight;
+  const cols=["#1f8a5b","#14283c","#8a6a2b","#2fbf80","#e3e0d6"];
+  const ps=Array.from({length:120},()=>({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*12,vy:Math.random()*-10-3,s:Math.random()*8+5,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.random()*cols.length|0]}));
+  let f=0; (function tick(){ x.clearRect(0,0,c.width,c.height);
+    ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r+Math.PI/4);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s);x.restore()});
+    if(++f<150) requestAnimationFrame(tick); else x.clearRect(0,0,c.width,c.height); })();
+}
+
+/* background diamonds */
+(function(){const d=$("#deco");for(let i=0;i<14;i++){const s=document.createElement("span");s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";const z=8+Math.random()*16;s.style.width=s.style.height=z+"px";d.appendChild(s)}})();
+
+/* init */
+(function(){ const s=store.get(); if(s&&s.lang) lang=s.lang; render(); })();
+</script>
+</body>
+</html>
